@@ -12,8 +12,8 @@ exports.sendMail = (req, res) => {
         secure: true,
         service: 'gmail',
         auth: {
-            user: 'smstashfin0014@gmail.com',
-            pass:  'lixq yuem khsx ljym'
+            user: process.env.GMAIL_EMAIL,
+            pass:  process.env.GMAIL_PASSWORD
         },
     });
 

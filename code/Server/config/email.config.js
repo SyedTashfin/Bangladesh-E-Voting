@@ -1,4 +1,4 @@
 module.exports = {
-    email: 'smstashfin0014@gmail.com',
-    password: 'oglx vxxb mrtc eokz'
+    email: process.env.GMAIL_EMAIL,
+    password: process.env.GMAIL_PASSWORD
 }
