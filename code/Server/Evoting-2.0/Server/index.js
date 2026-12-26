@@ -1,6 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 const dotenv = require('dotenv');
+dotenv.config();
+if (!process.env.SESSION_SECRET) throw new Error("SESSION_SECRET is required for local development");
 const session = require('express-session')
 
 global.__basedir = __dirname;
@@ -11,13 +13,11 @@ app.use(
     session({
         resave: true,
         saveUninitialized: true,
-        secret: "shamil",
+        secret: process.env.SESSION_SECRET,
     })
 );
 
 
-// Load environment variables from .env file
-dotenv.config();
 
 const corsOptions = {
     origin: "http://localhost:5173",
